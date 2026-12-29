@@ -5,6 +5,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+env:
+  # CakePHP 4 needs laminas-diactoros 2.x, which has open advisories and no fixed release.
+  COMPOSER_NO_SECURITY_BLOCKING: 1
+
 jobs:
   testsuite:
     runs-on: ubuntu-22.04

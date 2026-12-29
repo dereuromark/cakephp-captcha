@@ -80,9 +80,9 @@ class CaptchaHelperTest extends TestCase {
 
 		$result = $this->Captcha->render();
 		$expected = <<<HTML
-<div class="input text"><label for="captcha-result"><img src="/captcha/captcha/display/2" alt=""/></label><input type="text" name="captcha_result" autocomplete="off" id="captcha-result" value=""/></div><input type="hidden" name="captcha_id" id="captcha-id" value="2"/><div style="display: none"><input type="text" name="email_homepage" value=""/></div>
+<div class="input text"><label for="captcha-result"><img src="/captcha/captcha/display/2" alt=""></label><input type="text" name="captcha_result" autocomplete="off" id="captcha-result" value=""></div><input type="hidden" name="captcha_id" id="captcha-id" value="2"><div style="display: none"><input type="text" name="email_homepage" value=""></div>
 HTML;
-		$this->assertSame($expected, $result);
+		$this->assertSame($expected, $this->normalizeVoidTags($result));
 	}
 
 	/**
@@ -96,9 +96,9 @@ HTML;
 
 		$result = $this->Captcha->render();
 		$expected = <<<HTML
-<div class="input text"><label for="captcha-result"><img src="/captcha/captcha/display/2.png" alt=""/></label><input type="text" name="captcha_result" autocomplete="off" id="captcha-result" value=""/></div><input type="hidden" name="captcha_id" id="captcha-id" value="2"/><div style="display: none"><input type="text" name="email_homepage" value=""/></div>
+<div class="input text"><label for="captcha-result"><img src="/captcha/captcha/display/2.png" alt=""></label><input type="text" name="captcha_result" autocomplete="off" id="captcha-result" value=""></div><input type="hidden" name="captcha_id" id="captcha-id" value="2"><div style="display: none"><input type="text" name="email_homepage" value=""></div>
 HTML;
-		$this->assertSame($expected, $result);
+		$this->assertSame($expected, $this->normalizeVoidTags($result));
 	}
 
 	/**
@@ -112,9 +112,9 @@ HTML;
 
 		$result = $this->Captcha->render();
 		$expected = <<<HTML
-<div class="input text"><label for="captcha-result"><img src="/captcha/captcha/display/2.jpg" alt=""/></label><input type="text" name="captcha_result" autocomplete="off" id="captcha-result" value=""/></div><input type="hidden" name="captcha_id" id="captcha-id" value="2"/><div style="display: none"><input type="text" name="email_homepage" value=""/></div>
+<div class="input text"><label for="captcha-result"><img src="/captcha/captcha/display/2.jpg" alt=""></label><input type="text" name="captcha_result" autocomplete="off" id="captcha-result" value=""></div><input type="hidden" name="captcha_id" id="captcha-id" value="2"><div style="display: none"><input type="text" name="email_homepage" value=""></div>
 HTML;
-		$this->assertSame($expected, $result);
+		$this->assertSame($expected, $this->normalizeVoidTags($result));
 	}
 
 	/**
@@ -122,8 +122,18 @@ HTML;
 	 */
 	public function testPassive() {
 		$result = $this->Captcha->passive();
-		$expected = '<div style="display: none"><input type="text" name="email_homepage" value=""/></div>';
-		$this->assertSame($expected, $result);
+		$expected = '<div style="display: none"><input type="text" name="email_homepage" value=""></div>';
+		$this->assertSame($expected, $this->normalizeVoidTags($result));
+	}
+
+	/**
+	 * CakePHP 4.6 renders void tags without the closing slash, older 4.x versions with it.
+	 *
+	 * @param string $html
+	 * @return string
+	 */
+	protected function normalizeVoidTags(string $html): string {
+		return str_replace('/>', '>', $html);
 	}
 
 }
